@@ -1,0 +1,15 @@
+\begin{frame}{Additive Gaussian Processes \cite{duvenaud2011}}
+    Many natural functions depend only on sums of low-order interactions.
+    
+    How can we learn additive functions of the form in Equation \ref{eq:add_decomp} effectively?
+    
+    \begin{definition}
+        Given a set of 1D base kernels $\{k_i(x_i, x_i')\}_{i \in [D]}$, we can define the $n$-th order additive GP kernel as,
+        \begin{equation}
+        k_{\mathrm{add}, n}(\mathbf{x}, \mathbf{x}') = \sigma_n^2 \sum_{1 \leq i_1 < i_2 < \hdots < i_n \leq D}
+        \left[ \prod_{d=1}^n k_{i_d}(x_{i_d}, x_{i_d}') \right].
+        \end{equation}
+        The full additive GP kernel is a sum of the additive kernel of all orders $n\in[D]$.
+    \end{definition}
+    Despite the combinatorial summation, it can be efficiently computed recursively with the Newton-Girard formulae.
+\end{frame}

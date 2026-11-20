@@ -7,225 +7,42 @@
 \usepgfplotslibrary{fillbetween}
 
 % Edit these fields first. Optional short forms appear in the footer.
-\title[Technical presentation]{Mathematical Modelling\\and Inference}
-\subtitle{A technical presentation template}
-\author[Your Name]{Your Name}
-\institute{Department of Engineering\\University / Research Group}
-\date{Research seminar\enspace\textbullet\enspace\today}
+\title[Additive Gaussian Processes]{Gaussian Process Additive Models}
+\subtitle{Learning on Lower-Dimensional Manifolds}
+\author[CKZ]{Coy Keyi Zhu}
+\institute{Department of Engineering\\University of Cambridge / MLG Group}
+\date{Michaelmas Term Presentation\enspace\textbullet\enspace\today}
 
 \newcommand{\R}{\mathbb{R}}
 \renewcommand{\appendixname}{Appendix}
 
 \begin{document}
+\input{slides/01_title}
+\input{slides/02_overview}
 
-\begin{frame}[plain,noframenumbering]
-  \titlepage
-\end{frame}
-
-\begin{frame}{Overview}
-  \tableofcontents[hideallsubsections]
-  \vspace{5mm}
-  \textbf{Central question}\par
-  How can we combine a mathematical model with observations to quantify
-  uncertainty?
-\end{frame}
-
-\section{Problem formulation}
-% Duplicate this frame at a section boundary when a divider is useful.
+\section{Background}
 \begin{frame}[plain,noframenumbering]
   \sectionpage
 \end{frame}
+\input{slides/03_notation}
+\input{slides/04_addGPs}
+\input{slides/05_identifiability}
+\input{slides/06_OAK}
+\input{slides/07_background_comments}
 
-\begin{frame}{Model and notation}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.55\textwidth}
-      \textbf{Observation model}
-      \[
-        y_i = f(x_i) + \varepsilon_i,
-        \qquad \varepsilon_i \overset{\mathrm{iid}}{\sim}
-        \mathcal{N}(0,\sigma_n^2).
-      \]
-      \begin{itemize}
-        \item Inputs $x_i \in \R^d$ and responses $y_i \in \R$.
-        \item An unknown latent function $f$.
-        \item Independent observation noise.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.39\textwidth}
-      \begin{block}{Objective}
-        Infer $f(x_*)$ at a new input $x_*$, together with its uncertainty.
-      \end{block}
-      \vspace{2mm}
-      \textbf{Data}\par
-      $\mathcal{D}=\{(x_i,y_i)\}_{i=1}^{n}$.
-    \end{column}
-  \end{columns}
+\section{Results}
+\begin{frame}[plain,noframenumbering]
+  \sectionpage
 \end{frame}
+\input{slides/08_IVar}
+\input{slides/09_correlation}
+\input{slides/10_rotation}
+\input{slides/11_analytics}
 
-\begin{frame}{Prior assumptions}
-  A Gaussian process defines a distribution over functions:
-  \[
-    f \sim \mathcal{GP}\!\left(m(\cdot),k(\cdot,\cdot)\right).
-  \]
-  \begin{exampleblock}{Squared exponential covariance}
-    \[
-      k(x,x') = \sigma_f^2
-      \exp\!\left(-\frac{\lVert x-x'\rVert^2}{2\ell^2}\right).
-    \]
-  \end{exampleblock}
-  \begin{itemize}
-    \item The length scale $\ell$ controls variation across the input space.
-    \item The variance $\sigma_f^2$ sets the scale of the latent function.
-  \end{itemize}
-\end{frame}
+\section{Roadmap}
+\input{slides/12_roadmap}
 
-\section{Mathematical method}
-
-\begin{frame}{Posterior prediction}
-  For a zero-mean prior, let $A=K+\sigma_n^2I$ and
-  $\mathbf{k}_*=[k(x_i,x_*)]_{i=1}^{n}$.
-  \begin{align}
-    f_*\mid X,\mathbf{y},x_*
-      &\sim \mathcal{N}\!\left(\mu_*,s_*^2\right), \\
-    \mu_* &= \mathbf{k}_*^\top A^{-1}\mathbf{y}, \\
-    s_*^2 &= k(x_*,x_*)-\mathbf{k}_*^\top A^{-1}\mathbf{k}_*.
-  \end{align}
-  \vspace{2mm}
-  \textbf{Implementation}\quad Solve linear systems using a Cholesky
-  factorisation of $A$.
-  \vspace{2mm}
-  \par\small\color{MTMuted}
-  These expressions describe the latent function. Add $\sigma_n^2$ to the
-  variance when predicting a noisy observation.
-\end{frame}
-
-\begin{frame}{A useful guarantee}
-  \begin{theorem}[Non-negative posterior variance]
-    If $k$ is a positive semidefinite kernel and $\sigma_n^2>0$, then
-    $s_*^2\geq 0$ for every test input $x_*$.
-  \end{theorem}
-  \begin{proof}
-    The joint covariance is positive semidefinite:
-    \[
-      \begin{pmatrix}
-        A & \mathbf{k}_* \\
-        \mathbf{k}_*^\top & k(x_*,x_*)
-      \end{pmatrix}\succeq 0.
-    \]
-    Since $A\succ 0$, its Schur complement is non-negative.
-  \end{proof}
-\end{frame}
-
-\section{Results and discussion}
-
-\begin{frame}{A function with an uncertainty band}
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{0.65\textwidth}
-      \centering
-      % Schematic curves, not a fitted GP or experimental results.
-      \begin{tikzpicture}
-        \begin{axis}[
-          width=\linewidth,height=5.3cm,
-          xmin=0,xmax=6.28,ymin=-1.7,ymax=1.7,
-          xlabel={$x$},ylabel={$f(x)$},
-          axis lines=left,axis line style={MTMuted},
-          tick label style={font=\scriptsize},
-          label style={font=\small},
-          xtick={0,2,4,6},ytick={-1,0,1},
-          grid=major,grid style={gray!15},
-          samples=100,domain=0:6.28,
-        ]
-          \addplot[name path=upper,draw=none]
-            {sin(deg(x))+0.25+0.13*(1+cos(deg(x)))};
-          \addplot[name path=lower,draw=none]
-            {sin(deg(x))-0.25-0.13*(1+cos(deg(x)))};
-          \addplot[MTTeal!17] fill between[of=upper and lower];
-          \addplot[MTNavy,very thick] {sin(deg(x))};
-          \addplot[only marks,mark=*,mark size=2pt,MTAlert]
-            coordinates {(0.7,0.72) (1.8,0.88) (3.0,0.20)
-                         (4.1,-0.9) (5.4,-0.7)};
-        \end{axis}
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.30\textwidth}
-      \textbf{Reading the figure}\par
-      \vspace{2mm}
-      {\color{MTNavy}Solid curve}\par
-      Central estimate
-      \vspace{3mm}\par
-      {\color{MTTeal}Shaded region}\par
-      Uncertainty band
-      \vspace{3mm}\par
-      {\color{MTAlert}Points}\par
-      Observations
-    \end{column}
-  \end{columns}
-  \vspace{1mm}
-  {\scriptsize\color{MTMuted}Schematic illustration only. Replace with your fitted model and data.}
-\end{frame}
-
-\begin{frame}{Computational considerations}
-  \begin{table}
-    \centering
-    \renewcommand{\arraystretch}{1.35}
-    \begin{tabular}{@{}lll@{}}
-      \toprule
-      Operation & Time & Working storage \\
-      \midrule
-      Cholesky factorisation & $\mathcal{O}(n^3)$ & $\mathcal{O}(n^2)$ \\
-      Posterior mean per input & $\mathcal{O}(n)$ & $\mathcal{O}(n)$ \\
-      Posterior variance per input & $\mathcal{O}(n^2)$ & $\mathcal{O}(n)$ \\
-      \bottomrule
-    \end{tabular}
-  \end{table}
-  \vspace{3mm}
-  Costs assume a dense covariance matrix, precomputed training quantities,
-  and fixed input dimension.
-  \vspace{4mm}
-  \begin{alertblock}{Practical limitation}
-    Exact inference becomes expensive as the number of observations grows.
-  \end{alertblock}
-\end{frame}
-
-\begin{frame}{Conclusions}
-  \begin{enumerate}
-    \setlength{\itemsep}{4mm}
-    \item A probabilistic model combines prior assumptions and observations.
-    \item Posterior prediction gives both a central estimate and uncertainty.
-    \item Computation and model assumptions determine practical usefulness.
-  \end{enumerate}
-  \vspace{6mm}
-  {\large\color{MTNavy}\textbf{Discussion}}\par
-  Which assumptions matter most for your application?
-\end{frame}
-
-% Appendix frames have their own numbering and do not inflate the main total.
 \appendix
-\section{Additional material}
-
-\begin{frame}{Appendix: hyperparameter estimation}
-  For hyperparameters $\theta$, the log marginal likelihood is
-  \[
-    \log p(\mathbf{y}\mid X,\theta)
-    = -\frac{1}{2}\mathbf{y}^{\top}A_{\theta}^{-1}\mathbf{y}
-      -\frac{1}{2}\log\det A_{\theta}
-      -\frac{n}{2}\log(2\pi).
-  \]
-  \vspace{3mm}
-  \begin{itemize}
-    \item The quadratic term measures agreement with the observations.
-    \item The log determinant accounts for the covariance volume.
-    \item Optimisation selects the kernel and noise parameters.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{References}
-  \begin{thebibliography}{9}
-    \bibitem{rasmussen2006}
-      C. E. Rasmussen and C. K. I. Williams.
-      \newblock \emph{Gaussian Processes for Machine Learning}.
-      \newblock MIT Press, 2006.
-  \end{thebibliography}
-\end{frame}
+\input{slides/13_references}
 
 \end{document}

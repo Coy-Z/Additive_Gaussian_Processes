@@ -1,0 +1,14 @@
+\begin{frame}{Notation}
+    \begin{itemize}
+        \item Denote a Gaussian process (GP) random function $f$ with mean function $m$ and covariance kernel $k$ as $f \sim \mathcal{GP}(m, k)$.
+        \item Only consider scalar functions $f: \mathbb{R}^D \rightarrow \mathbb{R}$ WLOG.
+        \item Define $[D] = \{1, \hdots, D\}$.
+        \item Let $\mathrm{x}_U = [\hdots, x_i, \hdots]^\top_{i \in U} \in \mathcal{X}_U$ for all $U \subseteq [D]$.
+        \item Define $f_U(\mathrm{x}_U)$ to be the additive component of $f(\mathrm{x})$ corresponding to $\mathrm{x}_U$, such that \begin{equation}
+            f(\mathrm{x}) = \sum_{U \in 2^{[D]}} f_U(\mathrm{x}_U).
+            \label{eq:add_decomp}
+        \end{equation} where $2^{[D]}$ denotes the power set of $[D]$.
+    \end{itemize}
+    
+
+\end{frame}

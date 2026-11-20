@@ -1,0 +1,19 @@
+\begin{frame}{Identifiability and Orthogonality \cite{lu2022}}
+    \begin{alertblock}{Non-Identifiability}
+        Given an additive function $f(x_1, x_2) = f(x_1) + f(x_2)$,
+        \begin{equation}
+            f(x_1, x_2) = (f(x_1) + \Delta) + (f(x_2) - \Delta)
+        \end{equation}
+        is valid for any value of $\Delta$.
+    \end{alertblock}
+
+    Employ the \textit{orthogonality constraint},
+    \begin{equation}
+        \mathbb{E}\left[ f_V(\mathrm{x}_V) f_U(\mathrm{x}_U) \right] = 0 \;\forall\; V \subset U \subseteq [D],
+    \end{equation}
+    which, for input measure $\mu$, has the equivalent form
+    \begin{equation}
+        \int_{\mathcal{X}_i} f_U(\mathbf{x}_U)\mu(\mathrm{d}x_i) \;\forall\; i \in U.
+    \end{equation}
+\end{frame}
+
