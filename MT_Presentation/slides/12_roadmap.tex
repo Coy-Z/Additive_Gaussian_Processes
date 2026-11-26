@@ -1,20 +1,32 @@
 \begin{frame}{Roadmap}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.475\textwidth}
-      \textbf{Completed Work}
-      \begin{itemize}
-        \item Broad literature review.
-        \item 2D collapsed input distribution studies.
-        \item Preliminary analysis to explain observations.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.475\textwidth}
-      \textbf{Future Work}
-      \begin{itemize}
-        \item Extend collapsed input distribution studies into higher dimensions.
-        \item Derive bounds on IVar for models over various input distributions.
-        \item Investigate datasets where OAK GPs do not significantly outperform standard additive GPs.
-      \end{itemize}
-    \end{column}
-  \end{columns}
+  \centering
+  \begin{ganttchart}[
+    time slot format=isodate-yearmonth,
+    time slot unit=month,
+    x unit=9mm,
+    y unit title=4mm,
+    y unit chart=7mm,
+    hgrid={draw=MTNavy!20},
+    vgrid={draw=MTNavy!20},
+    canvas/.append style={draw=MTNavy!20},
+    title height=1,
+    title/.append style={draw=MTNavy!20, fill=MTLight},
+    title label font=\scriptsize\bfseries\color{MTNavy},
+    bar/.append style={draw=none, fill=MTNavy},
+    placeholder/.style={bar/.append style={fill=none}},
+    bar label font=\scriptsize\color{MTMuted},
+    bar label node/.append style={text width=63mm, align=left, inner xsep=1mm},
+  ]{2026-10}{2027-05}
+    \gantttitlecalendar{year, month=shortname}\\
+    % Rename each task and remove [placeholder] to show its bar.
+    % Example for November through January: \ganttbar{Task name}{2026-11}{2027-01}
+    \ganttbar{Literature review}{2026-10}{2026-10}\\
+    \ganttbar{2D collapsed input distribution studies}{2026-10}{2026-12}\\
+    \ganttbar{Preliminary mathematical analysis}{2026-10}{2026-12}\\
+    \ganttbar{Extend collapsed input distribution studies to higher dimensions}{2026-11}{2027-01}\\
+    \ganttbar{Write technical milestone report}{2026-12}{2026-12}\\
+    \ganttbar{Derive bounds on IVar for models over various input distributions}{2027-01}{2027-03}\\
+    \ganttbar{Investigate datasets where OAK GPs do not significantly outperform standard additive GPs}{2027-01}{2027-03}\\
+    \ganttbar{Write final technical report}{2027-05}{2027-05}
+  \end{ganttchart}
 \end{frame}

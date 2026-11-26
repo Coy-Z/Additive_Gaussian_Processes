@@ -1,13 +1,13 @@
 \begin{frame}{The Orthogonal Additive Kernel \cite{lu2022}}
-    Let $S_i = \int_{\mathcal{X}_i} f_i(x_i)\mu(\mathrm{d}x_i)$. The orthogonality constraint requires $S_i = 0$
-    \begin{theorem}
+    Let $S_i = \int_{\mathcal{X}_i} f_i(x_i)\mu(\mathrm{d}x_i)$. The orthogonality constraint requires $S_i = 0$.
+    \begin{definition}
         For a base kernel $k_i$, its equivalent orthogonal additive kernel (OAK) is given by,
         \begin{equation}
             \tilde{k}_i(x_i, x_i') = k_i(x_i, x_i') - \mathbb{E}\left[S_i f_i(x_i)\right] \mathbb{E}\left[ S_i^2 \right]^{-1} \mathbb{E}\left[S_i f_i(x_i')\right],
         \end{equation}
         where $\mathbb{E}\left[S_i f_i(\cdot)\right] = \int_{\mathcal{X}_i} k_i(x_i, \cdot)\mu(\mathrm{d}x_i)$,
         $\mathbb{E}\left[ S_i^2 \right] = \iint_{\mathcal{X}_i^2} k_i(x_i, x_i') \mu(\mathrm{d}x_i \otimes \mathrm{d}x_i')$.
-    \end{theorem}
+    \end{definition}
     \begin{proof}
         Use the expectation of the standard conditioning formula for posterior GPs, with the condition $S_i = 0$.
     \end{proof}

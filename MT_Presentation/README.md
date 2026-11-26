@@ -18,7 +18,7 @@ The PDF works in full-screen presentation mode; the source is LaTeX Beamer,
 not an Apple Keynote `.key` file.
 
 Requires a TeX installation with Beamer, Latin Modern, New TX, booktabs,
-PGFPlots, and appendixnumberbeamer (included in a full TeX Live/MacTeX).
+PGFGantt, PGFPlots, and appendixnumberbeamer (included in a full TeX Live/MacTeX).
 No external fonts, images, shell escape, or bibliography processor are needed.
 
 ## Adapt

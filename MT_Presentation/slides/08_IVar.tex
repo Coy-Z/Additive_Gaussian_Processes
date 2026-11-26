@@ -3,21 +3,21 @@
     \begin{column}{0.5\textwidth}
       \textbf{With finite data, a GP only models a subregion of the full input space.}
       \begin{itemize}
-        \item An isotropic SE GP converges to its prior far away from the training data.
-        \item Test inputs should be drawn from the same distribution as the training data.
+        \item An SE GP converges to its prior far away from observations.
+        \item The test distribution should similar to the training distribution.
         \item Prediction uncertainty quantifies GP model efficacy.
       \end{itemize}
       We care about the expected prediction uncertainty of a new point.
 
-      IVar is a measure of GP model efficacy.
+      \textbf{IVar is a measure of GP model efficacy.}
     \end{column}
     \begin{column}{0.45\textwidth}
       \includegraphics[width=\linewidth]{figures/influence_regions.png}
       \par\vspace{1mm}
       \begin{definition}
-        The integrated variance metric is defined for training data $\mathcal{D}$ and input measure $\mu$ as
+        For training data $\mathcal{D}$ and input measure $\mu$, the integrated variance metric is
         \begin{equation}
-          \mathrm{IVar} \triangleq \int_\mathcal{X} \mathbb{V}\left[ f(\mathbf{x}) \mid \mathcal{D} \right] \mu(\mathrm{d}\mathbf{x}).
+          U_\mu \triangleq \int_\mathcal{X} \mathbb{V}\left[ f(\mathbf{x}) \mid \mathcal{D} \right] \mu(\mathrm{d}\mathbf{x}).
         \end{equation}
       \end{definition}
     \end{column}

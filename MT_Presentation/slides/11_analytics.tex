@@ -1,3 +1,13 @@
 \begin{frame}{Analysis}
-    
+    \begin{exampleblock}{GAM-SE Equivalence Conditions}
+        For correlated input data in $\mathbb{R}^2$, such that $x_1^{(i)} = x_2^{(i)}$, and SE base kernels $k_i$ of equal lengthscales, $k_{\mathrm{add}, 1}$ and $k_{\mathrm{add}, 2}$ are equivalent up to a scalar multiple of lengthscale.
+    \end{exampleblock}
+    \begin{exampleblock}{Closed Form for Expected Gaussian IVar}
+        It can be shown that the expected Gaussian IVar for rotated correlated data, $\mathcal{D}_\theta = \{[\cos \theta, \sin \theta]^\top t^{(n)}: t^{(n)} \sim \nu\}_{n = 1}^N$, is given by,
+        \begin{equation}
+            \mathbb{E}_{\mathcal{D}_\theta}\left[U_G\right] = c_\theta - \mathbb{E}_{\mathbf{t}\sim \nu^n}\left[ \mathrm{tr}\left( A_\theta^{-1} W_\theta\right) \right],
+        \end{equation}
+        where $A_\theta = k_\theta(\mathbf{t}, \mathbf{t}) + \sigma_n^2I$, $c_\theta = \int k_\theta(s, s)\nu(\mathrm{d}s)$, $W_\theta = \int k_\theta(\mathbf{t}, s)k_\theta(\mathbf{t}, s)^\top \nu(\mathrm{d}s)$.
+
+    \end{exampleblock}
 \end{frame}

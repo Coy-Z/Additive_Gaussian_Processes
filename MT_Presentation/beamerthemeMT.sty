@@ -8,34 +8,29 @@
 \usefonttheme[onlymath]{serif}
 \RequirePackage{newtxmath}
 
-\definecolor{MTNavy}{HTML}{16324F}
-\definecolor{MTTeal}{HTML}{007F82}
-\definecolor{MTInk}{HTML}{26313D}
-\definecolor{MTMuted}{HTML}{5B6774}
-\definecolor{MTLight}{HTML}{F0F5F7}
-\definecolor{MTAlert}{HTML}{A74432}
+\definecolor{MTNavy}{HTML}{2C3B56}
+\colorlet{MTMuted}{black!70}
+\colorlet{MTLight}{black!7}
 
-\setbeamercolor{normal text}{fg=MTInk,bg=white}
+\setbeamercolor{normal text}{fg=black,bg=white}
 \setbeamercolor{structure}{fg=MTNavy}
-\setbeamercolor{alerted text}{fg=MTAlert}
 \setbeamercolor{title}{fg=MTNavy}
 \setbeamercolor{subtitle}{fg=MTMuted}
-\setbeamercolor{frametitle}{fg=MTNavy,bg=white}
-\setbeamercolor{framesubtitle}{fg=MTMuted}
-\setbeamercolor{author}{fg=MTInk}
+\setbeamercolor{frametitle}{fg=white,bg=MTNavy}
+\setbeamercolor{framesubtitle}{fg=white!85!MTNavy}
 \setbeamercolor{institute}{fg=MTMuted}
 \setbeamercolor{date}{fg=MTMuted}
 \setbeamercolor{footline}{fg=MTMuted,bg=white}
-\setbeamercolor{block title}{fg=MTNavy,bg=MTLight}
-\setbeamercolor{block body}{fg=MTInk,bg=MTLight}
-\setbeamercolor{block title example}{fg=MTTeal,bg=MTLight}
-\setbeamercolor{block body example}{fg=MTInk,bg=MTLight}
-\setbeamercolor{block title alerted}{fg=MTAlert,bg=MTLight}
-\setbeamercolor{block body alerted}{fg=MTInk,bg=MTLight}
+\setbeamercolor{block title}{fg=black,bg=MTLight}
+\setbeamercolor{block body}{fg=black,bg=black!3}
+\setbeamercolor{block title example}{parent=block title}
+\setbeamercolor{block body example}{parent=block body}
+\setbeamercolor{block title alerted}{parent=block title}
+\setbeamercolor{block body alerted}{parent=block body}
 
-\setbeamerfont{title}{size=\LARGE,series=\bfseries}
-\setbeamerfont{subtitle}{size=\large}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\mdseries}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries}
 \setbeamerfont{framesubtitle}{size=\small}
 \setbeamerfont{block title}{size=\normalsize,series=\bfseries}
 \setbeamerfont{footline}{size=\tiny}
@@ -50,50 +45,30 @@
 \setbeamertemplate{section in toc}[sections numbered]
 \setbeamertemplate{bibliography item}[text]
 
-\setbeamertemplate{frametitle}{%
-  \vspace{4mm}%
-  \insertframetitle\par
-  \ifx\insertframesubtitle\@empty\else
-    {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
-      \insertframesubtitle\par}%
-  \fi
-  \vspace{1mm}{\color{MTTeal}\rule{\textwidth}{0.5pt}}%
-}
-
 \setbeamertemplate{footline}{%
-  \leavevmode
-  \hbox{%
-    \begin{beamercolorbox}[wd=.78\paperwidth,ht=3ex,dp=2ex,leftskip=10mm]{footline}%
-      \usebeamerfont{footline}\insertshortauthor\enspace/\enspace\insertshorttitle
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.22\paperwidth,ht=3ex,dp=2ex,rightskip=10mm plus 1fil]{footline}%
-      \hfill\insertframenumber\,/\,\inserttotalframenumber
-    \end{beamercolorbox}%
-  }%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=2ex,rightskip=10mm]{footline}%
+    \hfill\usebeamerfont{footline}\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
 }
 
 \setbeamertemplate{title page}{%
+  \centering
   \vfill
-  {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
-  \vspace{7mm}
   {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
-  \vspace{3mm}
+  \vspace{2mm}
   {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
-  \vspace{5mm}
-  {\color{MTTeal}\rule{18mm}{1pt}\par}
   \vspace{5mm}
   {\usebeamerfont{author}\insertauthor\par}
   \vspace{2mm}
+  {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+  \vspace{4mm}
   {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
   \vfill
 }
 
 \setbeamertemplate{section page}{%
+  \centering
   \vfill
-  {\color{MTTeal}\large\insertsectionnumber\par}
-  \vspace{3mm}
   {\usebeamerfont{title}\usebeamercolor[fg]{title}\insertsectionhead\par}
-  \vspace{4mm}
-  {\color{MTTeal}\rule{18mm}{1pt}\par}
   \vfill
 }
